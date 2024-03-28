@@ -1,5 +1,7 @@
 const jwt = require('jsonwebtoken');
-const jwt_my_key = process.env.JWT_MY_KEY;
+const config = require('config');
+//...
+const jwt_my_key = config.get('Customer.JWT_MY_KEY');
 
 // let x = {
 //     'user': ['get/user','get/device','get/role','get/all', 'add', 'uptade', 'delete'],

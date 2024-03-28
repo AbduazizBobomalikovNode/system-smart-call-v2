@@ -1,7 +1,8 @@
 const express = require('express');
 const Auth = express.Router();
 const jwt = require('jsonwebtoken');
-const jwt_my_key = process.env.JWT_MY_KEY;
+const config = require('config');
+const jwt_my_key = config.get('Customer.JWT_MY_KEY');
 var db = require('../db/mongodb');
 
 setInterval(async () => { db = await db }, 100);
