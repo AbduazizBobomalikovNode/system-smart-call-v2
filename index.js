@@ -8,6 +8,9 @@ var io = require("socket.io")(http, {
   },
 });
 
+const config = require('config');
+const PORT = config.get('Customer.PORT');
+
 var db = require("./db/mongodb");
 setTimeout(async () => {
   db = await db;
@@ -181,8 +184,8 @@ setInterval(() => {
 
 
 
-http.listen(process.env.PORT || 8080, function () {
-  console.log((process.env.PORT || 8080) + " port eshtilyapti.");
+http.listen(PORT || 8080, function () {
+  console.log((PORT || 8080) + " port eshtilyapti.");
   process.env.TZ = "Asia/Tashkent";      
   reflesh();
 });

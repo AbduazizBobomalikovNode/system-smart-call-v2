@@ -2,6 +2,7 @@
     "Customer": {
       "TZ":"Asia/Tashkent",
       "URL_MONGO": "***OLIB-TASHLANDI***/Bots?retryWrites=true",
-      "JWT_MY_KEY": "***OLIB-TASHLANDI***"
+      "JWT_MY_KEY": "***OLIB-TASHLANDI***",
+      "PORT":4000
     }
 }
