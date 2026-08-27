@@ -1,0 +1,8 @@
+{
+  "Customer": {
+    "TZ": "TZ",
+    "URL_MONGO": "URL_MONGO",
+    "JWT_MY_KEY": "JWT_MY_KEY",
+    "PORT": "PORT"
+  }
+}
