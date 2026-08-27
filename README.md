@@ -4,6 +4,8 @@ Chaqiruv tugmalarini vazifaga aylantiradigan tizimning ikkinchi versiyasi — so
 
 Birinchi versiya MQTT broker bilan ishlar edi va 40 mingdan ortiq qator koddan iborat edi. Bu versiyada ortiqchasi olib tashlangan: aloqa Socket.io orqali, kod 1600 qatorga tushgan, chaqiruvlar tarixi alohida jadvalga chiqarilgan.
 
+**Sahifa:** [abduazizbobomalikovnode.github.io/system-smart-call-v2/](https://abduazizbobomalikovnode.github.io/system-smart-call-v2/)
+
 > Birinchi versiya: [smart-call-servise](https://github.com/AbduazizBobomalikovNode/smart-call-servise)
 
 ---
