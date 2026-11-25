@@ -1,19 +1,18 @@
 const express = require("express");
 const router = express.Router();
 
-var db = require('../db/mongodb');
+const getDb = require('../db/mongodb');
 var generateId = require('../resurs/functions/getid');
 const validate = require("../resurs/validate/user");
 var auth = require("../middlewire/auth");
 
-setTimeout(async () => { db = await db }, 100);
 
 router.get("/get/user/:id", auth, async (req, res) => {
     let id = parseInt(req.params.id);
     if (!id) {
         return res.status(400).json({ error: 'id xato berildi, id butun son qiymat bo\'lishi shart' });
     }
-    let user = await (await db).user.getUser(id);
+    let user = await (await getDb()).user.getUser(id);
     if (!user) {
         return res.status(404).json({ error: 'ushbu idga mos foydalanuvchi to\'pilmadi!' });
     }
@@ -62,11 +61,11 @@ router.get("/get/role/:id", auth, async (req, res) => {
     if (!id) {
         return res.status(400).json({ error: 'id xato berildi, id butun son qiymat bo\'lishi shart' });
     }
-    const role = await (await db).role.getRole(id);
+    const role = await (await getDb()).role.getRole(id);
     if (!role) {
         return res.status(404).json({ error: 'ushbu idga mos role to\'pilmadi!' });
     }
-    let users = await (await db).user.getUserRole(id);
+    let users = await (await getDb()).user.getUserRole(id);
     res.json(
         users
     );
@@ -77,18 +76,18 @@ router.get("/get/device/:id", auth, async (req, res) => {
     if (!id) {
         return res.status(400).json({ error: 'id xato berildi, id butun son qiymat bo\'lishi shart' });
     }
-    const device = await (await db).device.getDevice(id);
+    const device = await (await getDb()).device.getDevice(id);
     if (!device) {
         return res.status(404).json({ error: 'ushbu idga mos qurilma to\'pilmadi!' });
     }
-    let devices = await (await db).user.getUserDevice(id);
+    let devices = await (await getDb()).user.getUserDevice(id);
     res.json(
         devices
     );
 })
 
 router.get('/get/all', auth, async (req, res) => {
-    let users = await (await db).user.getUserAll();
+    let users = await (await getDb()).user.getUserAll();
     res.json(
         users
     );
@@ -103,7 +102,7 @@ router.post('/add', auth, async (req, res) => {
     req.body.idrole = parseInt(req.body.idrole);
     let body = req.body;
 
-    let users_int = await (await db).user.getUserForObj({ phone: body.phone });
+    let users_int = await (await getDb()).user.getUserForObj({ phone: body.phone });
     if (users_int.length > 0) {
         return res.status(400).json({ error: 'ushbu  qiymatlar allaqachon kritilgan' });
     }
@@ -113,8 +112,8 @@ router.post('/add', auth, async (req, res) => {
         ...body
     };
 
-    const role = await (await db).role.getRole(req.body.idrole);
-    const device = await (await db).device.getDevice(req.body.iddevice);
+    const role = await (await getDb()).role.getRole(req.body.idrole);
+    const device = await (await getDb()).device.getDevice(req.body.iddevice);
     if (!role || !device) {
         return res.status(404).json(!role && !device ? {
             error: 'yuborilgan idga mos role va qurilma topilmadi to\'pilmadi!'
@@ -125,7 +124,7 @@ router.post('/add', auth, async (req, res) => {
         });
     }
 
-    let result = await (await db).user.addUser(user);
+    let result = await (await getDb()).user.addUser(user);
     if (result.hasOwnProperty('error')) {
         return res.status(400).json(
             result
@@ -165,29 +164,29 @@ router.put('/update/:id', auth, async (req, res) => {
         return res.status(400).json({ error: 'id qiymatini o\'zgartirib bo\'lmaydi.' });
     }
 
-    let user = await (await db).user.getUser(id);
+    let user = await (await getDb()).user.getUser(id);
     if (!user) {
         return res.status(404).json({ error: 'ushbu idga mos foydalanuvchi to\'pilmadi!' });
     }
     if (body.hasOwnProperty("phone") && user.phone != body.phone) {
-        let users_int = await (await db).user.getUserForObj({ phone: body.phone });
+        let users_int = await (await getDb()).user.getUserForObj({ phone: body.phone });
         if (users_int.length > 0) {
             return res.status(400).json({ error: 'ushbu  qiymatlar allaqachon kritilgan' });
         }
     }
     if (body.hasOwnProperty("idrole")) {
-        const role = await (await db).role.getRole(req.body.idrole);
+        const role = await (await getDb()).role.getRole(req.body.idrole);
         if (!role) {
             return res.status(404).json({ error: 'ushbu idga mos role to\'pilmadi!' });
         }
     }
     if (body.hasOwnProperty("iddevice")) {
-        const country = await (await db).device.getDevice(req.body.iddevice);
+        const country = await (await getDb()).device.getDevice(req.body.iddevice);
         if (!country) {
             return res.status(404).json({ error: 'ushbu idga mos qurilma to\'pilmadi!' });
         }
     }
-    let result = await (await db).user.update(id, body);
+    let result = await (await getDb()).user.update(id, body);
     if (result.hasOwnProperty('error')) {
         return res.status(400).json(
             result
@@ -203,11 +202,11 @@ router.delete('/delete/:id', auth, async (req, res) => {
     if (!id) {
         return res.status(400).json({ error: 'id xato berildi, id butun son qiymat bo\'lishi shart' });
     }
-    let user = await (await db).user.getUser(id);
+    let user = await (await getDb()).user.getUser(id);
     if (!user) {
         return res.status(404).json({ error: 'ushbu idga mos user to\'pilmadi!' });
     }
-    let result = await (await db).user.delete(id);
+    let result = await (await getDb()).user.delete(id);
     res.json(
         user
     );

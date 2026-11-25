@@ -3,21 +3,18 @@ const Auth = express.Router();
 const jwt = require('jsonwebtoken');
 const config = require('config');
 const jwt_my_key = config.get('Customer.JWT_MY_KEY');
-var db = require('../db/mongodb');
+const getDb = require('../db/mongodb');
 
-setInterval(async () => { db = await db }, 100);
 
 Auth.post('/login', async (req, res) => {
     const auth = req.body;
-    console.log("body : ", auth);
 
-    if (auth.hasOwnProperty('login') && auth.hasOwnProperty('password')) {
-        const user = (await (await db).user.getUserForObj({ login: auth.login }));
-        console.log(user);
+    if (auth && typeof auth.login === 'string' && typeof auth.password === 'string') {
+        const user = (await (await getDb()).user.getUserForObj({ login: auth.login }));
         if(user.length<1){
             return res.status(400).json({ error: "parol yoki login  xato!." });
         }
-        const role = await (await db).role.getRole(user[0].idrole);
+        const role = await (await getDb()).role.getRole(user[0].idrole);
         if(!role){
             return res.status(400).json({ error: "o'chirilgan hisob!." });
         }
@@ -26,7 +23,7 @@ Auth.post('/login', async (req, res) => {
         user[0].role = role.name;
         if (user && user[0].password === auth.password) {
             const token = jwt.sign({ ...user[0]}, jwt_my_key);
-            let device = await (await db).device.getDevice(user[0].iddevice);
+            let device = await (await getDb()).device.getDevice(user[0].iddevice);
             if (user) {
                 return res
                   .header('x-web-token', token)

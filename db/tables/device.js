@@ -23,6 +23,10 @@ function Device(table) {
             .sort({ name: 1 }).toArray()
         return result;
     }
+    // Qurilma protokoli uchun yengil ro'yxat: faqat id, token va update bayrog'i.
+    this.getTokens = async() => {
+        return table.find({}, { projection: { _id: 0, id: 1, token: 1, update: 1 } }).toArray();
+    }
     this.addDevice = async(device) => { 
         const result = await table
             .insertOne(device)

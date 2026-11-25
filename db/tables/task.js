@@ -34,6 +34,11 @@ function Task(table) {
             .sort({ day:1,time: 1 }).toArray()
         return result;
     };
+    // Jadval uchun yengil ro'yxat (barcha qurilmalar bitta so'rovda).
+    this.getSchedule = async () => {
+        return table.find({}, { projection: { _id: 0, iddevice: 1, day: 1, time: 1 } })
+            .sort({ day: 1, time: 1 }).toArray();
+    };
     this.addTask = async (task) => {
         const result = await table
             .insertOne(task)
