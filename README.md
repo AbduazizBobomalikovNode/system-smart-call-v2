@@ -1,3 +1,5 @@
+📖 **Batafsil maqola (o'zbekcha):** [Smart Call: jadvalni brauzerda yozasiz, qo‘ng‘iroqni ESP32 chaladi](https://blog.abdusoft.uz/smart-call-iot-qongiroq-tizimi)
+
 <div align="center">
 
 <img src="docs/media/hero.svg" alt="Smart Call System v2: maktab qo'ng'irog'i uchun yengil server, ESP8266 va Socket.io" width="900">
